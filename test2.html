@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>実力テスト 第2回 | 5-6_変調方式</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        .correct {
+            border-color: #28a745 !important; /* green-500 */
+        }
+        .incorrect {
+            border-color: #dc3545 !important; /* red-500 */
+        }
+        .answer-reveal {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto px-4 py-10 max-w-3xl">
+        
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-purple-700">実力テスト 第2回 (20問)</h1>
+            <p class="text-lg text-gray-600 mt-2">5-6_変調方式</p>
+        </header>
+
+        <!-- スコア表示エリア -->
+        <div id="score-display" class="hidden text-center mb-8 p-6 bg-blue-100 border border-blue-300 rounded-lg shadow-md">
+            <p class="text-3xl font-bold text-blue-800">あなたのスコア: <span id="score-value">0</span> / 20 点</p>
+        </div>
+
+        <main id="test-container" class="space-y-6">
+            <!-- 問題はJavaScriptによってここに挿入されます -->
+        </main>
+
+        <div class="text-center mt-10">
+            <button id="grade-button" onclick="gradeTest()" 
+                    class="py-3 px-10 bg-purple-600 text-white text-lg font-semibold rounded-lg shadow-md hover:bg-purple-700 transition-colors duration-300">
+                採点する
+            </button>
+        </div>
+
+        <footer class="text-center mt-12">
+            <a href="index.html" class="text-blue-600 hover:text-blue-800 hover:underline">
+                &laquo; トップページに戻る
+            </a>
+        </footer>
+
+    </div>
+
+    <script>
+        // 実力テスト第2回データ
+        const test2Questions = [
+            {
+              "id": 1,
+              "type": "multipleChoice",
+              "questionText": "次のうち、資料で説明されている中で周波数利用効率が「最も低い」と考えられるのはどれですか？",
+              "options": [
+                "GMSK (FSKの一種)",
+                "QPSK",
+                "8PSK",
+                "16QAM"
+              ],
+              "answer": "GMSK (FSKの一種)"
+            },
+            {
+              "id": 2,
+              "type": "multipleChoice",
+              "questionText": "次のうち、周波数利用効率が「最も高い」のはどれですか？",
+              "options": [
+                "16QAM",
+                "QPSK",
+                "8PSK",
+                "FSK"
+              ],
+              "answer": "16QAM"
+            },
+            {
+              "id": 3,
+              "type": "fillInTheBlank",
+              "questionText": "16QAMは1シンボルで＿＿＿ビットの情報を伝送します。",
+              "fillInKeywords": ["4", "4ビット"]
+            },
+            {
+              "id": 4,
+              "type": "multipleChoice",
+              "questionText": "1シンボルあたりのビット数について、QPSKと8PSKの正しい組み合わせは次のうちどれですか？",
+              "options": [
+                "QPSK: 2ビット, 8PSK: 3ビット",
+                "QPSK: 3ビット, 8PSK: 2ビット",
+                "QPSK: 2ビット, 8PSK: 4ビット",
+                "QPSK: 4ビット, 8PSK: 3ビット"
+              ],
+              "answer": "QPSK: 2ビット, 8PSK: 3ビット"
+            },
+            {
+              "id": 5,
+              "type": "fillInTheBlank",
+              "questionText": "1シンボルで4値を伝送でき、2ビットの情報量を持つ変調方式は＿＿＿です。",
+              "fillInKeywords": ["QPSK", "4PSK"]
+            },
+            {
+              "id": 6,
+              "type": "multipleChoice",
+              "questionText": "拡散コードと呼ばれる広帯域のビットパターンをデータ信号に掛け合わせるスペクトル拡散方式はどれですか？",
+              "options": [
+                "直接拡散 (DS)",
+                "16QAM",
+                "OOK",
+                "8PSK"
+              ],
+              "answer": "直接拡散 (DS)"
+            },
+            {
+              "id": 7,
+              "type": "multipleChoice",
+              "questionText": "電波の「有」と「無」だけで情報を伝える、最もシンプルな変調方式はどれですか？",
+              "options": [
+                "OOK",
+                "FSK",
+                "QPSK",
+                "8PSK"
+              ],
+              "answer": "OOK"
+            },
+            {
+              "id": 8,
+              "type": "fillInTheBlank",
+              "questionText": "OOKは、＿＿＿偏移変調（ASK）の特別な場合（2値ASK）と考えることができます。",
+              "fillInKeywords": ["振幅"]
+            },
+            {
+              "id": 9,
+              "type": "multipleChoice",
+              "questionText": "2つの異なる周波数（例：高い音と低い音）を使って「0」と「1」を表現する方式はどれですか？",
+              "options": [
+                "FSK",
+                "ASK",
+                "PSK",
+                "QAM"
+              ],
+              "answer": "FSK"
+            },
+            {
+              "id": 10,
+              "type": "fillInTheBlank",
+              "questionText": "電波の＿＿＿（角度）を変えることで情報を伝える方式をPSK（位相偏移変調）と呼びます。",
+              "fillInKeywords": ["位相", "角度"]
+            },
+            {
+              "id": 11,
+              "type": "multipleChoice",
+              "questionText": "2ビットで表現できる組み合わせの総数はいくらですか？",
+              "options": [
+                "4通り",
+                "2通り",
+                "8通り",
+                "16通り"
+              ],
+              "answer": "4通り"
+            },
+            {
+              "id": 12,
+              "type": "fillInTheBlank",
+              "questionText": "1回の送信単位で2値（0か1）よりも多くの情報を載せることを＿＿＿化と呼び、高速化の原動力となりました。",
+              "fillInKeywords": ["多値", "多値化"]
+            },
+            {
+              "id": 13,
+              "type": "multipleChoice",
+              "questionText": "QPSKの信号点配置において、各位相の間隔は何度ですか？",
+              "options": [
+                "90度",
+                "45度",
+                "180度",
+                "270度"
+              ],
+              "answer": "90度"
+            },
+            {
+              "id": 14,
+              "type": "fillInTheBlank",
+              "questionText": "1シンボルで8値を伝送でき、3ビットの情報量を持つ変調方式は＿＿＿です。",
+              "fillInKeywords": ["8PSK"]
+            },
+            {
+              "id": 15,
+              "type": "multipleChoice",
+              "questionText": "ASKやOOKの主な利点として正しいものはどれですか？",
+              "options": [
+                "回路が簡単で低コストである",
+                "ノイズに非常に強い",
+                "伝送速度が非常に速い",
+                "周波数利用効率が最も高い"
+              ],
+              "answer": "回路が簡単で低コストである"
+            },
+            {
+              "id": 16,
+              "type": "fillInTheBlank",
+              "questionText": "DS（直接拡散）方式で、スペクトルを拡散するために用いられる広帯域のビットパターンを＿＿＿と呼びます。",
+              "fillInKeywords": ["拡散コード", "コード"]
+            },
+            {
+              "id": 17,
+              "type": "multipleChoice",
+              "questionText": "1シンボルで4ビットの情報を伝送できる変調方式は次のうちどれですか？",
+              "options": [
+                "16QAM",
+                "8PSK",
+                "QPSK",
+                "FSK"
+              ],
+              "answer": "16QAM"
+            },
+            {
+              "id": 18,
+              "type": "multipleChoice",
+              "questionText": "8PSKとQPSKを比較した場合、周波数利用効率が高いのはどちらですか？",
+              "options": [
+                "8PSK",
+                "QPSK",
+                "どちらも同じ",
+                "比較できない"
+              ],
+              "answer": "8PSK"
+            },
+            {
+              "id": 19,
+              "type": "fillInTheBlank",
+              "questionText": "16通りの情報を表現するために必要な最小ビット数は＿＿＿ビットです。",
+              "fillInKeywords": ["4", "4ビット"]
+            },
+            {
+              "id": 20,
+              "type": "multipleChoice",
+              "questionText": "DS技術を利用し、複数のユーザーが同じ周波数帯を共有できる多重アクセス方式の例として正しいものはどれですか？",
+              "options": [
+                "CDMA",
+                "FSK",
+                "OOK",
+                "16QAM"
+              ],
+              "answer": "CDMA"
+            }
+        ];
+
+        // ページ読み込み時にテスト問題を描画
+        window.onload = function() {
+            const container = document.getElementById('test-container');
+            if (!container) return;
+
+            test2Questions.forEach((q, index) => {
+                const questionIndex = index + 1;
+                let contentHtml = '';
+                const answerText = (q.type === 'fillInTheBlank') 
+                    ? q.fillInKeywords.join(' / ') 
+                    : q.answer;
+
+                // 4択または穴埋めのHTMLを生成
+                if (q.type === 'multipleChoice') {
+                    contentHtml = '<div class="space-y-2 mt-4">';
+                    q.options.forEach(option => {
+                        contentHtml += `
+                            <label class="block p-3 bg-gray-50 border border-gray-200 rounded-md hover:bg-gray-100 cursor-pointer">
+                                <input type="radio" name="q${q.id}" value="${option}" class="mr-3">
+                                ${option}
+                            </label>`;
+                    });
+                    contentHtml += '</div>';
+                } else { // fillInTheBlank
+                    contentHtml = `
+                        <div class="mt-4">
+                            <input type="text" id="q${q.id}" 
+                                   class="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent" 
+                                   placeholder="解答を入力してください">
+                        </div>`;
+                }
+
+                // 問題カードのHTML
+                const cardHtml = `
+                    <div id="card-${q.id}" class="bg-white p-6 rounded-lg shadow-md border-l-4 border-gray-300 transition-colors">
+                        <p class="text-lg font-semibold mb-1">
+                            <span class="font-bold text-purple-600">問題 ${questionIndex}:</span>
+                        </p>
+                        <p class="text-gray-800 text-base">${q.questionText}</p>
+                        
+                        ${contentHtml}
+
+                        <div class="answer-reveal mt-4 p-4 bg-gray-50 border border-gray-200 rounded-md">
+                            <p class="font-bold text-gray-700">正解:</p>
+                            <p class="text-gray-800">${answerText}</p>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        };
+
+        // 採点関数
+        function gradeTest() {
+            let score = 0;
+            
+            test2Questions.forEach(q => {
+                const card = document.getElementById(`card-${q.id}`);
+                const answerReveal = card.querySelector('.answer-reveal');
+                let isCorrect = false;
+
+                if (q.type === 'multipleChoice') {
+                    const selectedOption = document.querySelector(`input[name="q${q.id}"]:checked`);
+                    if (selectedOption && selectedOption.value === q.answer) {
+                        isCorrect = true;
+                    }
+                    // ラジオボタンを無効化
+                    document.querySelectorAll(`input[name="q${q.id}"]`).forEach(rb => rb.disabled = true);
+                
+                } else { // fillInTheBlank
+                    const userInput = document.getElementById(`q${q.id}`).value.trim().toLowerCase();
+                    if (userInput) {
+                        // キーワードのいずれかを含んでいれば正解
+                        isCorrect = q.fillInKeywords.some(keyword => userInput.includes(keyword.toLowerCase()));
+                    }
+                    // 入力欄を無効化
+                    document.getElementById(`q${q.id}`).disabled = true;
+                }
+
+                // 正誤判定とスタイル適用
+                if (isCorrect) {
+                    score++;
+                    card.classList.add('correct');
+                    card.classList.remove('border-gray-300');
+                } else {
+                    card.classList.add('incorrect');
+                    card.classList.remove('border-gray-300');
+                }
+                
+                // 正解を表示
+                answerReveal.style.display = 'block';
+            });
+
+            // スコア表示
+            document.getElementById('score-value').textContent = score;
+            document.getElementById('score-display').classList.remove('hidden');
+            
+            // 採点ボタンを非表示
+            document.getElementById('grade-button').style.display = 'none';
+
+            // ページ上部にスクロール
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>

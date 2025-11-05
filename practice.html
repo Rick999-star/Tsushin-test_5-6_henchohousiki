@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>練習問題 | 5-6_変調方式</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        /* 解答・解説エリアのトランジション */
+        .answer-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        .answer-panel.show {
+            max-height: 500px; /* 十分な高さを確保 */
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto px-4 py-10 max-w-3xl">
+        
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-blue-700">練習問題 (30問)</h1>
+            <p class="text-lg text-gray-600 mt-2">5-6_変調方式</p>
+        </header>
+
+        <main id="practice-container" class="space-y-6">
+            <!-- 問題はJavaScriptによってここに挿入されます -->
+        </main>
+
+        <footer class="text-center mt-12">
+            <a href="index.html" class="text-blue-600 hover:text-blue-800 hover:underline">
+                &laquo; トップページに戻る
+            </a>
+        </footer>
+
+    </div>
+
+    <script>
+        // 練習問題データ
+        const practiceQuestions = [
+            {
+              "id": 1,
+              "type": "multipleChoice",
+              "questionText": "変調信号により搬送波の「振幅」を変化させる変調方式を何と呼びますか？",
+              "options": [
+                "ASK (振幅偏移変調)",
+                "FSK (周波数偏移変調)",
+                "PSK (位相偏移変調)",
+                "QAM (直交振幅変調)"
+              ],
+              "answer": "ASK (振幅偏移変調)"
+            },
+            {
+              "id": 2,
+              "type": "fillInTheBlank",
+              "questionText": "ASKの一種で、電波の「有」と「無」のオンオフだけでデジタルデータ（1と0）を伝える最もシンプルな方式を＿＿＿と呼びます。",
+              "fillInKeywords": ["OOK", "オンオフキーイング", "On-Off Keying"],
+              "answer": "OOK / オンオフキーイング / On-Off Keying"
+            },
+            {
+              "id": 3,
+              "type": "multipleChoice",
+              "questionText": "ASK (OOKを含む) 変調方式の主な欠点は次のうちどれですか？",
+              "options": [
+                "ノイズの影響を受けやすい",
+                "回路が非常に複雑になる",
+                "周波数利用効率が最も高い",
+                "消費電力が非常に大きい"
+              ],
+              "answer": "ノイズの影響を受けやすい"
+            },
+            {
+              "id": 4,
+              "type": "multipleChoice",
+              "questionText": "変調信号により搬送波の「周波数」を変化させる変調方式を何と呼びますか？",
+              "options": [
+                "FSK (周波数偏移変調)",
+                "ASK (振幅偏移変調)",
+                "PSK (位相偏移変調)",
+                "DS (直接拡散)"
+              ],
+              "answer": "FSK (周波数偏移変調)"
+            },
+            {
+              "id": 5,
+              "type": "fillInTheBlank",
+              "questionText": "FSK変調方式では、情報を周波数の変化で表しますが、一般的に搬送波の＿＿＿は一定に保たれます。",
+              "fillInKeywords": ["振幅"],
+              "answer": "振幅"
+            },
+            {
+              "id": 6,
+              "type": "multipleChoice",
+              "questionText": "FSK変調方式の主な利点として正しいものは次のうちどれですか？",
+              "options": [
+                "雑音に強い",
+                "伝送速度がASKより遅い",
+                "回路がASKより複雑である",
+                "振幅を変化させる"
+              ],
+              "answer": "雑音に強い"
+            },
+            {
+              "id": 7,
+              "type": "multipleChoice",
+              "questionText": "変調信号により搬送波の「位相」を変化させる変調方式を何と呼びますか？",
+              "options": [
+                "PSK (位相偏移変調)",
+                "ASK (振幅偏移変調)",
+                "FSK (周波数偏移変調)",
+                "OOK (オンオフキーイング)"
+              ],
+              "answer": "PSK (位相偏移変調)"
+            },
+            {
+              "id": 8,
+              "type": "multipleChoice",
+              "questionText": "PSK変調方式がASK変調方式よりも優れている主な点は次のうちどれですか？",
+              "options": [
+                "ノイズに強い",
+                "回路がより単純である",
+                "消費電力が少ない",
+                "周波数帯域を広く使う"
+              ],
+              "answer": "ノイズに強い"
+            },
+            {
+              "id": 9,
+              "type": "multipleChoice",
+              "questionText": "QPSK (Quadrature Phase Shift Keying) は、1シンボルで何ビットの情報を伝送できますか？",
+              "options": [
+                "2ビット",
+                "1ビット",
+                "3ビット",
+                "4ビット"
+              ],
+              "answer": "2ビット"
+            },
+            {
+              "id": 10,
+              "type": "fillInTheBlank",
+              "questionText": "QPSKは、搬送波の位相を＿＿＿度ずつ変化させることで、4つの異なる値（2ビット）を表現します。",
+              "fillInKeywords": ["90", "90度"],
+              "answer": "90 / 90度"
+            },
+            {
+              "id": 11,
+              "type": "multipleChoice",
+              "questionText": "8PSKは、1シンボルで何ビットの情報を伝送できますか？",
+              "options": [
+                "3ビット",
+                "2ビット",
+                "4ビット",
+                "8ビット"
+              ],
+              "answer": "3ビット"
+            },
+            {
+              "id": 12,
+              "type": "fillInTheBlank",
+              "questionText": "8PSKは、1シンボルで＿＿＿個の異なる値（多値）を伝送できます。",
+              "fillInKeywords": ["8", "8値"],
+              "answer": "8 / 8値"
+            },
+            {
+              "id": 13,
+              "type": "multipleChoice",
+              "questionText": "16QAMは、1シンボルで何ビットの情報を伝送できますか？",
+              "options": [
+                "4ビット",
+                "3ビット",
+                "8ビット",
+                "16ビット"
+              ],
+              "answer": "4ビット"
+            },
+            {
+              "id": 14,
+              "type": "fillInTheBlank",
+              "questionText": "1シンボルで16値を伝送でき、4ビット分のデータに相当する変調方式は＿＿＿です。",
+              "fillInKeywords": ["16QAM"],
+              "answer": "16QAM"
+            },
+            {
+              "id": 15,
+              "type": "multipleChoice",
+              "questionText": "資料で比較されている中で、周波数利用効率が「最も高い」変調方式は次のうちどれですか？",
+              "options": [
+                "16QAM",
+                "QPSK",
+                "8PSK",
+                "GMSK"
+              ],
+              "answer": "16QAM"
+            },
+            {
+              "id": 16,
+              "type": "multipleChoice",
+              "questionText": "周波数利用効率が高い順に正しく並んでいるものは次のうちどれですか？",
+              "options": [
+                "16QAM > 8PSK > QPSK",
+                "QPSK > 8PSK > 16QAM",
+                "8PSK > 16QAM > QPSK",
+                "16QAM > QPSK > 8PSK"
+              ],
+              "answer": "16QAM > 8PSK > QPSK"
+            },
+            {
+              "id": 17,
+              "type": "multipleChoice",
+              "questionText": "通信信号の周波数帯域を意図的に広げる技術の総称を何と呼びますか？",
+              "options": [
+                "スペクトル拡散",
+                "周波数変調",
+                "多値化",
+                "オンオフキーイング"
+              ],
+              "answer": "スペクトル拡散"
+            },
+            {
+              "id": 18,
+              "type": "fillInTheBlank",
+              "questionText": "スペクトル拡散の一方式で、信号に広帯域の＿＿＿を直接乗積する手法をDS（直接拡散）と呼びます。",
+              "fillInKeywords": ["拡散コード", "コード"],
+              "answer": "拡散コード / コード"
+            },
+            {
+              "id": 19,
+              "type": "multipleChoice",
+              "questionText": "DS（直接拡散）方式の主な利点は次のうちどれですか？",
+              "options": [
+                "干渉や妨害に強い",
+                "使用する周波数帯域が狭い",
+                "ノイズの影響を非常に受けやすい",
+                "回路が最も単純である"
+              ],
+              "answer": "干渉や妨害に強い"
+            },
+            {
+              "id": 20,
+              "type": "multipleChoice",
+              "questionText": "デジタル変調において、「1回の送信単位」を指す用語は次のうちどれですか？",
+              "options": [
+                "シンボル",
+                "ビット",
+                "バイト",
+                "ヘルツ"
+              ],
+              "answer": "シンボル"
+            },
+            {
+              "id": 21,
+              "type": "multipleChoice",
+              "questionText": "コンピュータが情報を扱うために使用する「0」と「1」の数字の組み合わせで表現されるデータを何と呼びますか？",
+              "options": [
+                "バイナリデータ",
+                "アナログデータ",
+                "シンボルデータ",
+                "QAMデータ"
+              ],
+              "answer": "バイナリデータ"
+            },
+            {
+              "id": 22,
+              "type": "multipleChoice",
+              "questionText": "2ビットで表現できる情報の組み合わせは全部で何通りですか？",
+              "options": [
+                "4通り",
+                "2通り",
+                "8通り",
+                "16通り"
+              ],
+              "answer": "4通り"
+            },
+            {
+              "id": 23,
+              "type": "fillInTheBlank",
+              "questionText": "4ビットで表現できる情報の組み合わせは全部で＿＿＿通りです。",
+              "fillInKeywords": ["16", "16通り"],
+              "answer": "16 / 16通り"
+            },
+            {
+              "id": 24,
+              "type": "fillInTheBlank",
+              "questionText": "1回の送信単位（シンボル）で複数の情報ビットを載せる、高速化のための技術を＿＿＿化と呼びます。",
+              "fillInKeywords": ["多値", "多値化"],
+              "answer": "多値 / 多値化"
+            },
+            {
+              "id": 25,
+              "type": "multipleChoice",
+              "questionText": "OOK (オンオフキーイング) は、どの変調方式を最もシンプルにしたもの（2値）と考えられますか？",
+              "options": [
+                "ASK",
+                "FSK",
+                "PSK",
+                "QAM"
+              ],
+              "answer": "ASK"
+            },
+            {
+              "id": 26,
+              "type": "fillInTheBlank",
+              "questionText": "QPSKは、1シンボルで＿＿＿個の異なる値（多値）を伝送できます。",
+              "fillInKeywords": ["4", "4値"],
+              "answer": "4 / 4値"
+            },
+            {
+              "id": 27,
+              "type": "multipleChoice",
+              "questionText": "8PSKでは、信号点を（位相を）何度ごとに配置しますか？",
+              "options": [
+                "45度",
+                "90度",
+                "180度",
+                "30度"
+              ],
+              "answer": "45度"
+            },
+            {
+              "id": 28,
+              "type": "fillInTheBlank",
+              "questionText": "16QAMは、バイナリデータで＿＿＿ビット分のデータを1シンボルで伝送できます。",
+              "fillInKeywords": ["4", "4ビット"],
+              "answer": "4 / 4ビット"
+            },
+            {
+              "id": 29,
+              "type": "multipleChoice",
+              "questionText": "GMSKは、どの変調方式の一種とされていますか？",
+              "options": [
+                "FSK",
+                "PSK",
+                "ASK",
+                "QAM"
+              ],
+              "answer": "FSK"
+            },
+            {
+              "id": 30,
+              "type": "fillInTheBlank",
+              "questionText": "DS（直接拡散）技術の応用例として、複数のユーザーが同じ周波数帯で通信可能になる多重アクセス方式を＿＿＿と呼びます。",
+              "fillInKeywords": ["CDMA", "符号分割多元接続"],
+              "answer": "CDMA / 符号分割多元接続"
+            }
+        ];
+
+        // ページ読み込み時に問題を描画
+        window.onload = function() {
+            const container = document.getElementById('practice-container');
+            if (!container) return;
+
+            practiceQuestions.forEach((q, index) => {
+                const questionIndex = index + 1;
+                let optionsHtml = '';
+                
+                // 4択問題の選択肢HTMLを生成
+                if (q.type === 'multipleChoice') {
+                    optionsHtml = '<div class="space-y-2 mt-4">';
+                    q.options.forEach(option => {
+                        optionsHtml += `<div class="p-3 bg-gray-50 border border-gray-200 rounded-md">${option}</div>`;
+                    });
+                    optionsHtml += '</div>';
+                }
+
+                // 穴埋め問題の正解（キーワード）を準備
+                const answerText = (q.type === 'fillInTheBlank') 
+                    ? q.fillInKeywords.join(' / ') 
+                    : q.answer;
+
+                // 問題カードのHTML
+                const cardHtml = `
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
+                        <p class="text-lg font-semibold mb-1">
+                            <span class="font-bold text-blue-600">問題 ${questionIndex}:</span>
+                        </p>
+                        <p class="text-gray-800 text-base">${q.questionText}</p>
+                        
+                        ${optionsHtml}
+
+                        <button onclick="toggleAnswer(this)" 
+                                class="mt-4 py-2 px-4 bg-gray-200 text-gray-700 font-semibold rounded-md hover:bg-gray-300 transition-colors">
+                            解答・解説を表示
+                        </button>
+
+                        <div class="answer-panel mt-4 p-4 bg-green-50 border border-green-200 rounded-md">
+                            <p class="font-bold text-green-700">正解:</p>
+                            <p class="text-green-800">${answerText}</p>
+                            <!-- 解説データがないため、正解のみ表示 -->
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        };
+
+        // 解答・解説の表示を切り替える関数
+        function toggleAnswer(button) {
+            const answerPanel = button.nextElementSibling;
+            const isShowing = answerPanel.classList.toggle('show');
+            
+            if (isShowing) {
+                button.textContent = '解答・解説を隠す';
+                button.classList.remove('bg-gray-200', 'hover:bg-gray-300');
+                button.classList.add('bg-yellow-400', 'hover:bg-yellow-500');
+            } else {
+                button.textContent = '解答・解説を表示';
+                button.classList.remove('bg-yellow-400', 'hover:bg-yellow-500');
+                button.classList.add('bg-gray-200', 'hover:bg-gray-300');
+            }
+        }
+    </script>
+
+</body>
+</html>
